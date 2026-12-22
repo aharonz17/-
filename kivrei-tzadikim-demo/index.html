@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>דרך צדיקים סביב אומן</title>
+<meta name="claude:search" content="Hebrew demo website for a paid travel guide to graves of tzaddikim around Uman, Ukraine. A visitor picks a site on a wheat-yellow map, sees one full open entry and other locked entries, and tries a simulated purchase of a single site or a three-day regional package. Also shows a printed booklet, a phone line and price plans.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Suez+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0710);--ink:light-dark(#2b0a17,#fbeef2);--soft:light-dark(#6d4754,#d3b3be);--line:light-dark(#e4d3d9,#4b2431);--wine:#5c1130;--wheat:light-dark(#f5c944,#d9a92a);--water:light-dark(#2f7fb5,#1c5d8a);--card:light-dark(#fff,#2a0d19);--link:light-dark(#5c1130,#f5c944)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Suez One",Assistant,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(27px,3.6vw,38px)}h3{font-size:23px}
+p{margin:0;max-width:62ch}
+.band{padding:clamp(32px,5vw,64px) max(16px,calc((100vw - 1200px)/2),4vw)}
+.wine{background:var(--wine);color:#fff}
+button,.btn{font:700 17px/1.2 Assistant,Arial,sans-serif;min-height:46px;padding:11px 20px;border-radius:6px;border:2px solid var(--link);background:none;color:var(--link);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:#f5c944;border-color:#f5c944;color:#2b0a17}
+:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.note{font-size:15px;color:var(--soft)}
+header{background:var(--wine);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:12px max(16px,calc((100vw - 1200px)/2),4vw)}
+nav b{font:400 23px "Suez One",serif;margin-inline-end:auto}
+nav a{color:#fff;min-height:44px;display:flex;align-items:center;text-underline-offset:5px}
+.hero{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:end;justify-content:space-between;padding:22px max(16px,calc((100vw - 1200px)/2),4vw) 30px}
+.hero div{flex:1 1 420px}.hero p{margin-top:12px;font-size:19px}
+#guide{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+#mapbox{background:var(--wheat);color:#2b0a17;display:flex;flex-direction:column}
+.find{padding:16px 16px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input{font:16px Assistant,Arial,sans-serif;min-height:46px;padding:8px 14px;border:2px solid #2b0a17;border-radius:6px;background:#fff;color:#2b0a17;flex:1 1 200px;color-scheme:light}
+#map{width:100%;display:block;direction:ltr}
+#map text{font-family:Assistant,Arial,sans-serif;text-anchor:middle;direction:rtl;fill:#2b0a17}
+.site{cursor:pointer}.site.dim{opacity:.22}
+#mapbox small{font-size:14px;padding:0 16px 14px}
+#panel{padding:clamp(20px,3vw,36px);background:var(--card);border-bottom:1px solid var(--line)}
+#panel h2{margin:4px 0 6px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 22px;margin:12px 0 18px;font-weight:600}
+dl{margin:0}dl div{padding:12px 0;border-top:1px solid var(--line)}
+dt{font-weight:700;display:flex;justify-content:space-between;gap:12px}dd{margin:2px 0 0}
+.lock{font-weight:600;color:var(--soft);display:inline-flex;gap:6px;align-items:center;font-size:15px}
+dl .film{padding:0;border:0;background:var(--wine);color:#fff;border-radius:6px;overflow:hidden;margin-top:8px}.film svg{display:block;width:100%}.film span{display:block;padding:8px 14px;font-size:15px}
+.buy{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:28px 0;border-top:4px solid #f5c944}
+.trip div{padding:18px 0 0;padding-inline-end:24px}.trip ol{list-style:none;margin:10px 0 0;padding:0}.trip li{padding:3px 0}
+.trip button{border:0;padding:4px 0;min-height:44px;color:#fff;text-decoration:underline;text-underline-offset:5px;text-align:start;justify-content:start}
+.trip li small{font-size:15px;color:#f0d3dc;display:block}
+.deal{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}.deal strong{font:400 46px/1 "Suez One",serif;color:#f5c944}
+.off{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.book{background:#fff;color:#2b0a17;border:1px solid #d8c3cb;box-shadow:12px 12px 0 var(--wheat);padding:26px;position:relative;max-width:460px;margin-inline:auto;width:100%;overflow:hidden}
+.book hr{border:0;border-top:1px solid #d8c3cb;margin:14px 0}.book p{font-size:16px}
+.book i{position:absolute;inset:auto 0 42%;text-align:center;font:400 25px "Suez One",serif;transform:rotate(-14deg);color:#5c113026;pointer-events:none}
+.phone{margin:22px 0 0;padding:0;list-style:none}.phone li{display:flex;gap:14px;padding:8px 0;border-top:1px solid var(--line)}.phone b{font:400 24px/1.1 "Suez One",serif;color:var(--link);width:22px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px;border:1px solid var(--line)}
+.plans section{padding:24px 20px;display:flex;flex-direction:column;gap:10px;border-inline-start:1px solid var(--line)}.plans section:first-child{border:0}
+.plans strong{font:400 36px/1 "Suez One",serif}.plans button{margin-top:auto}
+.plans .best{background:#f5c944;color:#2b0a17}.best button{background:var(--wine);border-color:var(--wine);color:#fff}
+footer p+p{margin-top:8px}
+dialog{border:0;border-radius:8px;padding:28px;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}dialog::backdrop{background:#2b0a17b3}
+dialog p{margin-top:10px}
+@media(max-width:860px){#guide,.off{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plans section:nth-child(3){border-inline-start:0}.plans section:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.trip,.plans{grid-template-columns:minmax(0,1fr)}.plans section{border-inline-start:0}.plans section+section{border-top:1px solid var(--line)}nav b{flex-basis:100%}}
+</style></head><body>
+<header>
+<nav aria-label="ניווט ראשי"><b>דרך צדיקים</b><a href="#guide">המפה</a><a href="#trip">מסלול 3 ימים</a><a href="#offline">בלי אינטרנט</a><a href="#prices">מחירים</a></nav>
+<div class="hero"><div><h1>קברי צדיקים סביב אומן, עם כל מה שצריך כדי להגיע</h1><p>מיקום מדויק, מי מחזיק במפתח, סרטון הגעה והסיפורים של המקום.</p></div><p id="next"></p></div>
+</header>
+<main>
+<div id="guide">
+<div id="mapbox"><div class="find"><label for="q"><b>חיפוש</b></label><input id="q" type="search" placeholder="שם הצדיק או העיר" autocomplete="off"></div>
+<svg id="map" role="group" aria-label="מפת הציונים"></svg>
+<small id="hits" role="status"></small></div>
+<article id="panel" aria-live="polite"></article>
+</div>
+<section class="band wine" id="trip"><h2>סביב אומן בשלושה ימים</h2><p style="margin-top:10px">שמונה ציונים בסדר נסיעה הגיוני. המרחקים הם בקו אווירי, והדרך בפועל ארוכה יותר.</p>
+<div class="trip" id="days"></div>
+<div class="deal"><strong>149 ₪</strong><p>כל שמונת הציונים, חוברת להדפסה וגישה לקו הטלפון.<br>בקנייה של כל ציון בנפרד: 200 ₪.</p><button class="main" data-buy="pack">לקנות את המסלול</button></div></section>
+<section class="band" id="offline"><div class="off"><div><h2>עובד גם בלי סמארטפון ובלי קליטה</h2><p style="margin-top:14px">עם כל מסלול מקבלים חוברת מוכנה להדפסה, עם שם הקונה על כל עמוד. את הסיפורים והוראות ההגעה אפשר לשמוע גם מכל טלפון פשוט.</p>
+<ul class="phone"><li><b>1</b>הוראות הגעה לפי עיר</li><li><b>2</b>סיפורי צדיקים</li><li><b>3</b>אנשי קשר ומפתחות</li><li><b>4</b>היארצייטים של השבוע</li></ul></div>
+<div class="book"><i>הודפס עבור: ישראל ישראלי</i><h3>טלנא</h3><p>רבי דוד מטלנא, יארצייט י' באייר</p><hr><p><b>הגעה</b><br>הוראות נסיעה והליכה, צעד אחר צעד</p><hr><p><b>מפתח</b><br>שם, טלפון ושעות נוחות להתקשר</p><hr><p><b>סיפור המקום</b><br>מתוך האוסף של בעל האתר</p><hr><p>מסלול סביב אומן, יום ראשון למסלול</p></div></div></section>
+<section class="band" id="prices" style="padding-top:0"><h2>מחירים</h2><div class="plans">
+<section><h3>ציון בודד</h3><strong>25 ₪</strong><p>כל המידע על ציון אחד.</p><button data-buy="one">לבחור ציון</button></section>
+<section class="best"><h3>מסלול אזורי</h3><strong>149 ₪</strong><p>שמונה ציונים, חוברת להדפסה וקו טלפון.</p><button data-buy="pack">לקנות את המסלול</button></section>
+<section><h3>מנוי שנתי</h3><strong>240 ₪</strong><p>כל האזורים, וסיפור חדש בכל שבוע לפי היארצייט.</p><button data-buy="year">להצטרף למנוי</button></section>
+<section><h3>מדריכים וקבוצות</h3><strong>1,200 ₪</strong><p>לשנה. שימוש מקצועי וחוברות לכל המשתתפים.</p><button data-buy="pro">לרכוש רישיון</button></section></div></section>
+</main>
+<footer class="band wine"><p><b>לפני נסיעה לאוקראינה יש לבדוק אזהרות מסע עדכניות, מצב ביטחוני ומעברי גבול.</b></p><p>זהו אתר הדגמה. המחירים, אנשי הקשר ופרטי ההגעה הם לדוגמה בלבד, ואין בו תשלום אמיתי. המפה סכמטית ואינה מיועדת לניווט.</p><p><button id="reset" style="color:#fff;border-color:#fff;margin-top:10px">לאפס את ההדגמה</button></p></footer>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><p class="note">הדגמה בלבד: לא מתבצע חיוב ולא נאספים פרטים.</p><div class="buy"><button class="main" id="ok">לדמות תשלום</button><button id="no">ביטול</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Coordinates are approximate town centres. m = Intl Hebrew-calendar month name.
+const S=[
+{id:'uman',c:'אומן',n:'רבי נחמן מברסלב',a:'בעל "ליקוטי מוהר"ן"',y:'י"ח בתשרי',m:'Tishri',d:18,p:[30.22,48.75],day:1},
+{id:'talne',c:'טלנא',n:'רבי דוד מטלנא',a:'מאדמו"רי בית טשרנוביל',y:"י' באייר",m:'Iyar',d:10,p:[30.70,48.89],day:1,up:1},
+{id:'shpola',c:'שפולה',n:'רבי אריה לייב, הסבא משפולי',a:'מגדולי החסידות באוקראינה',y:"ו' באלול",m:'Elul',d:6,p:[31.39,49.01],day:1},
+{id:'savran',c:'סאווראן',n:'רבי משה צבי מסאווראן',a:'אדמו"ר מסאווראן',y:'כ"ז בטבת',m:'Tevet',d:27,p:[30.08,48.13],day:2},
+{id:'breslov',c:'ברסלב',n:'רבי נתן מברסלב, מוהרנ"ת',a:'בעל "ליקוטי הלכות"',y:"י' בטבת",m:'Tevet',d:10,p:[28.95,48.82],day:2},
+{id:'mezhibuzh',c:"מז'יבוז'",n:'רבי ישראל בעל שם טוב',a:'מייסד תנועת החסידות',y:"ו' בסיוון",m:'Sivan',d:6,p:[27.42,49.44],day:3,up:1},
+{id:'berditchev',c:'ברדיטשוב',n:'רבי לוי יצחק מברדיטשוב',a:'בעל "קדושת לוי"',y:'כ"ה בתשרי',m:'Tishri',d:25,p:[28.58,49.90],day:3,up:1},
+{id:'skvira',c:'סקווירא',n:'רבי יצחק מסקווירא',a:'מאדמו"רי בית טשרנוביל',y:'י"ז בניסן',m:'Nisan',d:17,p:[29.66,49.73],day:3}];
+const by=i=>S.find(s=>s.id===i);
+let st={sel:'uman',own:['uman'],q:''},want=null;
+const km=(a,b)=>{const r=Math.PI/180,h=Math.sin((b[1]-a[1])*r/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin((b[0]-a[0])*r/2)**2;return Math.round(12742*Math.asin(Math.sqrt(h)))};
+const has=i=>st.own.includes(i);
+const ohel='<path d="M-9 8V-2L0-10 9-2V8Z"/><path d="M-3 8V2a3 3 0 0 1 6 0V8Z" fill="#f5c944"/>';
+const lockI='<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M3 7V5a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect y="7" width="14" height="9" rx="2" fill="currentColor"/></svg>';
+const match=s=>!st.q.trim()||(s.c+' '+s.n).includes(st.q.trim());
+
+function map(){
+ const el=$('map'),w=el.clientWidth;if(!w)return;
+ const h=Math.max(310,w*(innerWidth>860?1.08:.8)),L0=26.85,L1=32.3,k=w/(L1-L0),ky=Math.min(k*1.524,(h-50)/2.55),top=(h-ky*2.55)/2,X=p=>[(p[0]-L0)*k,top+(50.5-p[1])*ky];
+ const curve=a=>{const q=a.map(X);let d='M'+q[0];for(let i=0;i<q.length-1;i++){const a=q[i-1]||q[i],b=q[i],c=q[i+1],e=q[i+2]||c;d+=`C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c}`}return d};
+ const bug=[[26.6,49.5],[27,49.42],[27.62,49.38],[28.47,49.23],[29.24,48.68],[29.87,48.34],[30.1,48.17],[30.85,48.04],[31.33,47.57]],dn=[[30.5,51],[30.55,50.45],[31.47,49.75],[32.07,49.45],[33,49.05]];
+ const big=w>520,f=big?18:15;
+ const town=(p,t,dy)=>{const [x,y]=X(p);return `<circle cx="${x}" cy="${y}" r="4" fill="none" stroke="#2b0a17" stroke-width="2"/><text x="${x}" y="${y+dy}" font-size="14">${t}</text>`};
+ let o='';for(let i=1;i<9;i++)o+=`<path d="M0 ${h*i/8}Q${w*.3} ${h*i/8-34} ${w*.6} ${h*i/8}T${w} ${h*i/8-12}" fill="none" stroke="#2b0a17" stroke-opacity=".07" stroke-width="${h/20}"/>`;
+ o+=[bug,dn].map(r=>`<path d="${curve(r)}" fill="none" stroke="var(--water)" stroke-width="${big?9:6}" stroke-linecap="round"/>`).join('');
+ o+=`<path d="M${S.map(s=>X(s.p)).join('L')}" fill="none" stroke="#5c1130" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>`;
+ o+=town([30.52,50.45],'קייב',22)+town([28.47,49.23],'ויניצה',-12);
+ o+=S.map(s=>{const [x,y]=X(s.p),on=s.id===st.sel,z=big?1.5:1.15;
+  return `<g class="site${match(s)?'':' dim'}" data-id="${s.id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${s.c}, ${has(s.id)?'פתוח':'נעול'}"><circle cx="${x}" cy="${y}" r="24" fill="${on?'#fff':'transparent'}"/><g transform="translate(${x} ${y}) scale(${z})" fill="${has(s.id)?'#5c1130':'#94566d'}">${ohel}</g><text x="${x}" y="${s.up?y-(on?29:22):y+(on?40:33)}" font-size="${f}" font-weight="700" stroke="var(--wheat)" stroke-width="4" paint-order="stroke">${s.c}</text></g>`}).join('');
+ el.setAttribute('viewBox',`0 0 ${w} ${h}`);el.style.height=h+'px';el.innerHTML=o;
+ const n=S.filter(match).length;$('hits').textContent=n?(st.q.trim()?`נמצאו ${n} ציונים. `:'')+'לוחצים על ציון כדי לראות את הפרטים.':'לא נמצא ציון בשם הזה באזור אומן.';
+}
+function panel(){
+ const s=by(st.sel),o=has(s.id),u=by('uman');
+ const film=`<div class="film"><svg viewBox="0 0 400 150" aria-hidden="true"><path fill="#8fc3e3" d="M0 0h400v150H0z"/><path fill="#e2b234" d="M0 92Q110 62 220 88T400 78V150H0Z"/><path fill="#f5c944" d="M0 118Q140 84 400 112V150H0Z"/><path fill="#fff" d="M150 58h100v62H150z"/><path fill="#dcd3dc" d="M220 58h30v62h-30z"/><path fill="#5c1130" d="M140 60 200 24 260 60Z"/><path fill="#5c1130" d="M187 120V92a13 13 0 0 1 26 0v28Z"/><path fill="#fff" d="M178 150 192 120h16l22 30Z"/></svg><span>כאן יוצג סרטון ההגעה של בעל האתר</span></div>`;
+ const R=[['מיקום מדויק',`נקודת ניווט לפתח הציון, לא רק למרכז העיר. מרכז ${s.c}: <span dir="ltr">${s.p[1].toFixed(2)}, ${s.p[0].toFixed(2)}</span> בקירוב.`],['מפתח ואיש קשר','איש קשר לדוגמה, <span dir="ltr">555-0142</span>. כדאי להתקשר יום מראש.'],['סיפור המקום','כאן ייכנס סיפור מתוך האוסף של בעל האתר, עם ציון המקור שלו.'],['סרטון הגעה',film]];
+ $('panel').innerHTML=`<p class="note">${s.c}</p><h2>${s.n}</h2><p>${s.a}</p><div class="facts"><span>יארצייט: ${s.y}</span><span>${s.id==='uman'?'נקודת המוצא של המסלול':'כ-'+km(u.p,s.p)+' ק"מ מאומן בקו אווירי'}</span></div><dl>${R.map(r=>`<div><dt>${r[0]}${o?'':`<span class="lock">${lockI}נעול</span>`}</dt>${o?`<dd>${r[1]}</dd>`:''}</div>`).join('')}</dl>${o?`<p class="note" style="margin-top:12px">${s.id==='uman'?'הציון הזה פתוח לכולם, כדי להראות מה מקבלים. ':'הציון נפתח. '}הפרטים לדוגמה.</p>`:`<div class="buy"><button class="main" data-buy="one">לפתוח ציון זה, 25 ₪</button><button data-buy="pack">כל המסלול, 149 ₪</button></div>`}`;
+}
+function days(){
+ $('days').innerHTML=['יום ראשון למסלול','יום שני למסלול','יום שלישי למסלול'].map((t,i)=>`<div><h3>${t}</h3><ol>${S.filter(s=>s.day===i+1).map(s=>{const j=S.indexOf(s);return `<li><button data-go="${s.id}">${s.c}</button><small>${s.n}${j?`. ${km(S[j-1].p,s.p)} ק"מ מ${S[j-1].c}`:''}</small></li>`}).join('')}</ol></div>`).join('');
+}
+function next(){
+ try{const f=new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long'}),t=new Date();t.setHours(12,0,0,0);
+ for(let i=0;i<390;i++){const p=f.formatToParts(t),g=k=>p.find(x=>x.type===k).value,s=S.find(s=>s.m===g('month')&&s.d===+g('day'));
+  if(s){$('next').textContent=`היארצייט הקרוב באזור: ${s.n}, ${s.y}${i===0?', היום':i===1?', מחר':`, בעוד ${i} ימים`}.`;return}t.setDate(t.getDate()+1)}}catch(e){}
+}
+const draw=()=>{map();panel()};
+function pick(i,go){st.sel=i;draw();if(go||innerWidth<861)$(go?'guide':'panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+function buy(k){
+ if(k==='one'&&has(st.sel)){const s=S.find(s=>!has(s.id));if(s)pick(s.id,true);else say('כל הציונים כבר פתוחים','אפשר לאפס את ההדגמה בתחתית הדף ולנסות שוב.');return}
+ want=k;const s=by(st.sel),T={one:[`${s.c}, 25 ₪`,`אחרי התשלום ייפתח כל המידע על ${s.n}.`],pack:['מסלול סביב אומן, 149 ₪','אחרי התשלום ייפתחו כל שמונת הציונים.'],year:['מנוי שנתי, 240 ₪','אחרי התשלום ייפתחו כל האזורים. בהדגמה נפתח אזור אומן.'],pro:['רישיון מקצועי, 1,200 ₪','אחרי התשלום ייפתחו כל הציונים לשימוש עם קבוצות. בהדגמה נפתח אזור אומן.']}[k];
+ $('dt').textContent=T[0];$('dp').textContent=T[1];$('ok').hidden=false;$('no').textContent='ביטול';$('dlg').showModal();
+}
+function say(a,b){want=null;$('dt').textContent=a;$('dp').textContent=b;$('ok').hidden=true;$('ok').style.display='none';$('no').textContent='סגירה';if(!$('dlg').open)$('dlg').showModal()}
+$('dlg').addEventListener('close',()=>$('ok').style.display='');
+$('no').onclick=()=>$('dlg').close();
+$('ok').onclick=()=>{const one=want==='one';st.own=one?[...st.own,st.sel]:S.map(s=>s.id);if(!one&&st.sel==='uman')st.sel='talne';draw();$('dlg').close();$('guide').scrollIntoView()};
+$('reset').onclick=()=>{st={sel:'uman',own:['uman'],q:''};$('q').value='';draw();scrollTo(0,0)};
+$('q').oninput=e=>{st.q=e.target.value;const m=S.filter(match);if(m.length===1)st.sel=m[0].id;draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]'),g=e.target.closest('[data-go]'),s=e.target.closest('.site');if(b)buy(b.dataset.buy);else if(g)pick(g.dataset.go,true);else if(s)pick(s.dataset.id)});
+$('map').addEventListener('keydown',e=>{const s=e.target.closest('.site');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=s.dataset.id;pick(i);$('map').querySelector(`[data-id="${i}"]`).focus({preventScroll:true})}});
+let lw=0;const ro=new ResizeObserver(()=>{const w=$('map').clientWidth;if(w!==lw){lw=w;map()}});
+function start(d){if(d&&d.own&&by(d.sel)){st=d;$('q').value=d.q||''}days();next();draw();ro.observe($('map'))}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script></body></html>
